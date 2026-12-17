@@ -2,67 +2,127 @@ import pygame
 import os
 
 
-# Путь к папке проекта
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-ASSET_PATH = os.path.abspath(os.path.join(BASE_DIR, "..", "assets"))
+# ==========================================
+# ПУТИ К ПАПКАМ
+# ==========================================
 
-# ЗАГРУЗКА ИЗОБРАЖЕНИЙ
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+ASSET_PATH = os.path.abspath(
+    os.path.join(BASE_DIR, "..", "assets")
+)
+
 
 def get_asset_path(rel_path):
-    return os.path.join(ASSET_PATH, *rel_path.split("/"))
+    return os.path.join(
+        ASSET_PATH,
+        *rel_path.replace("\\", "/").split("/")
+    )
 
 
-def load_image(rel_path, size):
+# ==========================================
+# ЗАГРУЗКА ИЗОБРАЖЕНИЙ
+# ==========================================
+
+def load_image(rel_path, size, required=True):
+
     full_path = get_asset_path(rel_path)
 
-    if not os.path.exists(full_path):
-        raise FileNotFoundError(
-            f"Не найдено изображение: {full_path}"
+    if not os.path.isfile(full_path):
+
+        if required:
+            raise FileNotFoundError(
+                f"Не найдено изображение: {full_path}"
+            )
+
+        print(f"[WARNING] Изображение отсутствует: {full_path}")
+        return None
+
+    try:
+        image = pygame.image.load(full_path).convert_alpha()
+
+        # Обрезаем прозрачные края
+        trim = image.get_bounding_rect()
+
+        if trim.width > 0 and trim.height > 0:
+            image = image.subsurface(trim).copy()
+
+        if size:
+            image = pygame.transform.smoothscale(
+                image,
+                size
+            )
+
+        return image
+
+    except pygame.error as error:
+        raise RuntimeError(
+            f"Ошибка загрузки изображения {full_path}: {error}"
         )
-
-    image = pygame.image.load(full_path).convert_alpha()
-
-    # Обрезаем пустые прозрачные края
-    trim = image.get_bounding_rect()
-
-    if trim.width > 0 and trim.height > 0:
-        image = image.subsurface(trim).copy()
-
-    return pygame.transform.smoothscale(image, size)
 
 
 def load_background(rel_path, size):
+
     full_path = get_asset_path(rel_path)
 
-    if not os.path.exists(full_path):
+    if not os.path.isfile(full_path):
         raise FileNotFoundError(
             f"Не найден фон: {full_path}"
         )
 
-    image = pygame.image.load(full_path).convert()
+    try:
+        image = pygame.image.load(full_path).convert()
 
-    return pygame.transform.smoothscale(image, size)
+        return pygame.transform.smoothscale(
+            image,
+            size
+        )
 
+    except pygame.error as error:
+        raise RuntimeError(
+            f"Ошибка загрузки фона: {error}"
+        )
+
+
+# ==========================================
 # РАЗДЕЛЕНИЕ SPRITE SHEET
+# ==========================================
 
 def split_strip(rel_path, frames, target_height=115):
+
     full_path = get_asset_path(rel_path)
 
-    if not os.path.exists(full_path):
+    if not os.path.isfile(full_path):
         raise FileNotFoundError(
-            f"Не найден sprite sheet: {full_path}"
+            f"Не найден Sprite Sheet: {full_path}"
         )
+
+    if frames <= 0:
+        raise ValueError("Количество кадров должно быть больше 0")
 
     sheet = pygame.image.load(full_path).convert_alpha()
 
-    fw = sheet.get_width() // frames
-    fh = sheet.get_height()
+    sheet_width = sheet.get_width()
+    sheet_height = sheet.get_height()
+
+    if sheet_width < frames:
+        raise ValueError(
+            f"В Sprite Sheet недостаточно ширины для {frames} кадров"
+        )
+
+    frame_width = sheet_width // frames
 
     result = []
 
     for i in range(frames):
+
         frame = sheet.subsurface(
-            (i * fw, 0, fw, fh)
+            (
+                i * frame_width,
+                0,
+                frame_width,
+                sheet_height
+            )
         ).copy()
 
         trim = frame.get_bounding_rect()
@@ -70,20 +130,34 @@ def split_strip(rel_path, frames, target_height=115):
         if trim.width > 0 and trim.height > 0:
             frame = frame.subsurface(trim).copy()
 
+        if frame.get_height() == 0:
+            continue
+
         ratio = target_height / frame.get_height()
 
-        new_w = max(1, int(frame.get_width() * ratio))
+        new_width = max(
+            1,
+            int(frame.get_width() * ratio)
+        )
 
         frame = pygame.transform.smoothscale(
             frame,
-            (new_w, target_height)
+            (new_width, target_height)
         )
 
         result.append(frame)
 
+    if not result:
+        raise ValueError(
+            f"Не удалось получить кадры из {rel_path}"
+        )
+
     return result
 
+
+# ==========================================
 # АНИМАЦИИ ИГРОКА
+# ==========================================
 
 def load_player_animations():
 
@@ -105,25 +179,44 @@ def load_player_animations():
         85
     )
 
+    if len(idle_walk) < 9:
+        raise ValueError("Недостаточно кадров idle/walk")
+
+    if len(run_jump) < 9:
+        raise ValueError("Недостаточно кадров run/jump")
+
+    if len(crouch_cam) < 7:
+        raise ValueError("Недостаточно кадров crouch/camera")
+
     return {
+
         "idle": idle_walk[:3],
+
         "walk": idle_walk[3:],
+
         "run": run_jump[:5],
+
         "jump": run_jump[5:],
+
         "crouch": [
             crouch_cam[1],
             crouch_cam[2]
         ],
+
         "camera_stand": [
             crouch_cam[4]
         ],
+
         "camera_crouch": [
             crouch_cam[6]
         ]
+
     }
 
 
-# ЖИВОТНЫЕ ИГРОВОГО МИРА
+# ==========================================
+# БАЗА ЖИВОТНЫХ
+# ==========================================
 
 ANIMAL_DB = {
 
@@ -234,10 +327,13 @@ ANIMAL_DB = {
         (85, 55),
         0
     )
+
 }
 
 
+# ==========================================
 # ЗАГРУЗКА ВСЕХ ЖИВОТНЫХ
+# ==========================================
 
 def load_all_animals():
 
@@ -245,9 +341,26 @@ def load_all_animals():
 
     for name, (path, size, offset_y) in ANIMAL_DB.items():
 
+        image = load_image(
+            path,
+            size,
+            required=False
+        )
+
+        if image is None:
+            continue
+
         loaded[name] = {
-            "image": load_image(path, size),
+
+            "image": image,
+
             "offset_y": offset_y
+
         }
+
+    print(
+        f"[ASSETS] Загружено животных: "
+        f"{len(loaded)} / {len(ANIMAL_DB)}"
+    )
 
     return loaded

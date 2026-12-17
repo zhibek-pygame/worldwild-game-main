@@ -354,7 +354,7 @@ def draw_main_menu(mouse_pos):
     draw_button("НАСТРОЙКИ", btn_settings, mouse_pos, SAVANNA_WOOD)
     draw_button("ВЫХОД", btn_quit, mouse_pos, SAVANNA_TERRA)
 
-    sound_text = "ЗВУК: ВКЛ" if sounds.enabled else "ЗВУК: ВЫКЛ"
+    sound_text = "ЗВУК: ВКЛ" if (sounds.enabled and not sounds.muted) else "ЗВУК: ВЫКЛ"
 
     notify_text = (
         "УВЕДОМЛЕНИЯ: ВКЛ"
@@ -400,7 +400,7 @@ def draw_settings(mouse_pos):
     )
 
     sound_text = "ЗВУК: ВКЛ" if sounds.enabled else "ЗВУК: ВЫКЛ"
-
+    
     notify_text = (
         "УВЕДОМЛЕНИЯ: ВКЛ"
         if notifications_enabled

@@ -1,11 +1,10 @@
 import pygame
 import os
 
-pygame.init()
 
-# ==============================
+# =====================================
 # COLORS
-# ==============================
+# =====================================
 
 SAND = (222, 194, 145)
 LIGHT_SAND = (244, 226, 190)
@@ -17,119 +16,177 @@ BROWN = (111, 75, 48)
 WHITE = (255, 248, 229)
 LOCKED = (130, 119, 98)
 
+
+# =====================================
+# PATHS
+# =====================================
+
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-ANIMAL_FOLDER = os.path.join(BASE_DIR, "assets", "animals")
+
+PROJECT_DIR = os.path.dirname(BASE_DIR)
+
+ANIMAL_FOLDER = os.path.join(
+    PROJECT_DIR,
+    "assets",
+    "animals"
+)
 
 
-# ==============================
+# =====================================
 # ANIMAL DATABASE
-# Названия должны совпадать с animals.py
-# ==============================
+# =====================================
 
 ANIMAL_INFO = {
+
     "Lion": (
-        "Лев", "Король саванны",
+        "Лев",
+        "Король саванны",
         "Львы живут группами, которые называются прайдами. Они отдыхают большую часть дня.",
-        "Млекопитающее", "lion.png"
+        "Млекопитающее",
+        "lion.png"
     ),
 
     "Lioness": (
-        "Львица", "Защитница прайда",
+        "Львица",
+        "Защитница прайда",
         "Львицы заботятся о детёнышах и вместе добывают пищу для прайда.",
-        "Млекопитающее", "lioness.png"
+        "Млекопитающее",
+        "lioness.png"
     ),
 
     "Zebra": (
-        "Зебра", "Полосатая жительница",
+        "Зебра",
+        "Полосатая жительница",
         "У каждой зебры уникальный узор полос. Обычно зебры живут стадами.",
-        "Млекопитающее", "zebra.png"
+        "Млекопитающее",
+        "zebra.png"
     ),
 
     "Giraffe": (
-        "Жираф", "Высокий гигант",
+        "Жираф",
+        "Высокий гигант",
         "Жирафы используют длинный язык, чтобы доставать листья с высоких деревьев.",
-        "Млекопитающее", "giraffe.png"
-    ),
-
-    "Parrot": (
-        "Попугай", "Яркая птица",
-        "Попугаи обладают сильным клювом и могут имитировать различные звуки.",
-        "Птица", "parrot.png"
-    ),
-
-    "Leopard": (
-        "Леопард", "Тихий охотник",
-        "Леопарды отлично лазают по деревьям и могут переносить добычу на ветви.",
-        "Млекопитающее", "leopard.png"
-    ),
-
-    "Baboon": (
-        "Бабуин", "Умный примат",
-        "Бабуины живут большими группами и используют разные звуки для общения.",
-        "Млекопитающее", "baboon.png"
-    ),
-
-    "Hippo": (
-        "Бегемот", "Хозяин водоёма",
-        "Бегемоты проводят много времени в воде, чтобы сохранять прохладу.",
-        "Млекопитающее", "hippo.png"
-    ),
-
-    "Crocodile": (
-        "Крокодил", "Древний хищник",
-        "Крокодилы прекрасно приспособлены к жизни в воде.",
-        "Рептилия", "crocodile.png"
-    ),
-
-    "Flamingo": (
-        "Фламинго", "Розовая птица",
-        "Фламинго часто собираются большими колониями и питаются мелкими водными организмами.",
-        "Птица", "flamingo.png"
-    ),
-
-    "Turtle": (
-        "Черепаха", "Спокойный путешественник",
-        "Черепахи имеют прочный панцирь, который защищает их тело.",
-        "Рептилия", "turtle.png"
-    ),
-
-    "Rhino": (
-        "Носорог", "Сильный великан",
-        "Носороги питаются растениями. Их рога состоят из кератина.",
-        "Млекопитающее", "rhino.png"
-    ),
-
-    "Eagle": (
-        "Орёл", "Повелитель неба",
-        "Орлы обладают острым зрением и сильными крыльями.",
-        "Птица", "eagle.png"
-    ),
-
-    "Antelope": (
-        "Антилопа", "Быстрая жительница",
-        "Антилопы питаются растениями и часто передвигаются стадами.",
-        "Млекопитающее", "antelope.png"
+        "Млекопитающее",
+        "giraffe.png"
     ),
 
     "Elephant": (
-        "Слон", "Гигант саванны",
+        "Слон",
+        "Гигант саванны",
         "Слоны используют хобот для дыхания, питья воды и захвата предметов.",
-        "Млекопитающее", "elephant.png"
+        "Млекопитающее",
+        "elephant.png"
+    ),
+
+    "Rhino": (
+        "Носорог",
+        "Сильный великан",
+        "Носороги питаются растениями. Их рога состоят из кератина.",
+        "Млекопитающее",
+        "rhino.png"
+    ),
+
+    "Hippo": (
+        "Бегемот",
+        "Хозяин водоёма",
+        "Бегемоты проводят много времени в воде, чтобы сохранять прохладу.",
+        "Млекопитающее",
+        "hippo.png"
+    ),
+
+    "Leopard": (
+        "Леопард",
+        "Тихий охотник",
+        "Леопарды отлично лазают по деревьям и могут переносить добычу на ветви.",
+        "Млекопитающее",
+        "leopard.png"
+    ),
+
+    "Crocodile": (
+        "Крокодил",
+        "Древний хищник",
+        "Крокодилы прекрасно приспособлены к жизни в воде.",
+        "Рептилия",
+        "crocodile.png"
+    ),
+
+    "Antelope": (
+        "Антилопа",
+        "Быстрая жительница",
+        "Антилопы питаются растениями и часто передвигаются стадами.",
+        "Млекопитающее",
+        "antelope.png"
     ),
 
     "Gazelle": (
-        "Газель", "Быстрая бегунья",
+        "Газель",
+        "Быстрая бегунья",
         "Газели известны своей скоростью и способностью совершать высокие прыжки.",
-        "Млекопитающее", "gazelle.png"
+        "Млекопитающее",
+        "gazelle.png"
     ),
 
     "Wildebeest": (
-        "Гну", "Путешественник саванны",
+        "Гну",
+        "Путешественник саванны",
         "Гну совершают большие сезонные миграции в поисках свежей травы и воды.",
-        "Млекопитающее", "wildebeest.png"
+        "Млекопитающее",
+        "wildebeest.png"
+    ),
+
+    "Flamingo": (
+        "Фламинго",
+        "Розовая птица",
+        "Фламинго часто собираются большими колониями и питаются мелкими водными организмами.",
+        "Птица",
+        "flamingo.png"
+    ),
+
+    "Parrot": (
+        "Попугай",
+        "Яркая птица",
+        "Попугаи обладают сильным клювом и могут имитировать различные звуки.",
+        "Птица",
+        "parrot.png"
+    ),
+
+    "Eagle": (
+        "Орёл",
+        "Повелитель неба",
+        "Орлы обладают острым зрением и сильными крыльями.",
+        "Птица",
+        "eagle.png"
+    ),
+
+    "Monkey": (
+        "Обезьяна",
+        "Ловкий житель деревьев",
+        "Обезьяны используют руки и хвост для передвижения и поиска пищи.",
+        "Млекопитающее",
+        "monkey.png"
+    ),
+
+    "Baboon": (
+        "Бабуин",
+        "Умный примат",
+        "Бабуины живут большими группами и используют разные звуки для общения.",
+        "Млекопитающее",
+        "baboon.png"
+    ),
+
+    "Turtle": (
+        "Черепаха",
+        "Спокойный путешественник",
+        "Черепахи имеют прочный панцирь, который защищает их тело.",
+        "Рептилия",
+        "turtle.png"
     )
 }
 
+
+# =====================================
+# ENCYCLOPEDIA CLASS
+# =====================================
 
 class Encyclopedia:
 
@@ -140,21 +197,22 @@ class Encyclopedia:
         self.height = height
 
         self.active = False
+
         self.discovered = set()
 
         self.selected = None
         self.scroll = 0
 
         self.title_font = pygame.font.SysFont(
-            "georgia", 38, bold=True
+            "georgia", 34, bold=True
         )
 
         self.subtitle_font = pygame.font.SysFont(
-            "arial", 17
+            "arial", 15
         )
 
         self.name_font = pygame.font.SysFont(
-            "georgia", 23, bold=True
+            "georgia", 21, bold=True
         )
 
         self.text_font = pygame.font.SysFont(
@@ -162,47 +220,81 @@ class Encyclopedia:
         )
 
         self.small_font = pygame.font.SysFont(
-            "arial", 14
+            "arial", 13
         )
 
         self.button_font = pygame.font.SysFont(
-            "arial", 18, bold=True
+            "arial", 17, bold=True
         )
 
-        self.card_width = 210
+        # Размер карточек
+        self.columns = 4
+
+        self.card_width = min(
+            210,
+            (width - 100 - 3 * 14) // 4
+        )
+
         self.card_height = 155
-        self.card_gap = 17
+        self.card_gap = 14
+
+        self.card_start_x = (
+            width - (
+                self.columns * self.card_width
+                + (self.columns - 1) * self.card_gap
+            )
+        ) // 2
 
         self.animal_images = {}
 
         self.load_animal_images()
 
-    # ==============================
+    # =================================
     # LOAD IMAGES
-    # ==============================
+    # =================================
 
     def load_animal_images(self):
 
         for animal, info in ANIMAL_INFO.items():
 
             filename = info[4]
-            path = os.path.join(ANIMAL_FOLDER, filename)
+
+            path = os.path.join(
+                ANIMAL_FOLDER,
+                filename
+            )
 
             try:
-                image = pygame.image.load(path).convert_alpha()
+
+                if not os.path.isfile(path):
+                    raise FileNotFoundError(path)
+
+                image = pygame.image.load(
+                    path
+                ).convert_alpha()
+
+                trim = image.get_bounding_rect()
+
+                if trim.width > 0 and trim.height > 0:
+                    image = image.subsurface(trim).copy()
+
                 self.animal_images[animal] = image
 
-                print(f"[ENCYCLOPEDIA] Loaded: {filename}")
+                print(
+                    f"[ENCYCLOPEDIA] Loaded: {filename}"
+                )
 
             except (pygame.error, FileNotFoundError):
 
                 self.animal_images[animal] = None
 
-                print(f"[ENCYCLOPEDIA] Image not found: {path}")
+                print(
+                    f"[ENCYCLOPEDIA] Image not found: {path}"
+                )
 
-    # ==============================
-    # DRAW ANIMAL IMAGE
-    # ==============================
+    # =================================
+    # DRAW IMAGE
+    # =================================
 
     def draw_image(self, animal, rect):
 
@@ -218,7 +310,9 @@ class Encyclopedia:
             )
 
             question = self.name_font.render(
-                "?", True, LOCKED
+                "?",
+                True,
+                LOCKED
             )
 
             self.screen.blit(
@@ -235,8 +329,15 @@ class Encyclopedia:
             rect.height / original_height
         )
 
-        new_width = max(1, int(original_width * scale))
-        new_height = max(1, int(original_height * scale))
+        new_width = max(
+            1,
+            int(original_width * scale)
+        )
+
+        new_height = max(
+            1,
+            int(original_height * scale)
+        )
 
         scaled_image = pygame.transform.smoothscale(
             image,
@@ -247,11 +348,14 @@ class Encyclopedia:
             center=rect.center
         )
 
-        self.screen.blit(scaled_image, image_rect)
+        self.screen.blit(
+            scaled_image,
+            image_rect
+        )
 
-    # ==============================
-    # DISCOVERY SYSTEM
-    # ==============================
+    # =================================
+    # DISCOVERY
+    # =================================
 
     def discover(self, animal_name):
 
@@ -264,17 +368,16 @@ class Encyclopedia:
 
             if key.lower() == animal_name.lower():
 
-                if key not in self.discovered:
+                if key in self.discovered:
+                    return False
 
-                    self.discovered.add(key)
+                self.discovered.add(key)
 
-                    print(
-                        f"[ENCYCLOPEDIA] Discovered: {key}"
-                    )
+                print(
+                    f"[ENCYCLOPEDIA] Discovered: {key}"
+                )
 
-                    return True
-
-                return False
+                return True
 
         print(
             f"[ENCYCLOPEDIA] Unknown animal: {animal_name}"
@@ -283,11 +386,12 @@ class Encyclopedia:
         return False
 
     def is_discovered(self, animal_name):
+
         return animal_name in self.discovered
 
-    # ==============================
+    # =================================
     # OPEN / CLOSE
-    # ==============================
+    # =================================
 
     def open(self):
 
@@ -300,13 +404,23 @@ class Encyclopedia:
         self.active = False
         self.selected = None
 
-    # ==============================
-    # TEXT
-    # ==============================
+    # =================================
+    # CENTERED TEXT
+    # =================================
 
-    def draw_centered(self, text, font, color, y):
+    def draw_centered(
+        self,
+        text,
+        font,
+        color,
+        y
+    ):
 
-        surface = font.render(str(text), True, color)
+        surface = font.render(
+            str(text),
+            True,
+            color
+        )
 
         self.screen.blit(
             surface,
@@ -317,10 +431,19 @@ class Encyclopedia:
         )
 
     def draw_centered_card(
-        self, text, font, color, center_x, y
+        self,
+        text,
+        font,
+        color,
+        center_x,
+        y
     ):
 
-        surface = font.render(str(text), True, color)
+        surface = font.render(
+            str(text),
+            True,
+            color
+        )
 
         self.screen.blit(
             surface,
@@ -330,9 +453,9 @@ class Encyclopedia:
             )
         )
 
-    # ==============================
-    # BUTTONS
-    # ==============================
+    # =================================
+    # BUTTON
+    # =================================
 
     def draw_button(self, rect, text, mouse_pos):
 
@@ -356,7 +479,9 @@ class Encyclopedia:
         )
 
         label = self.button_font.render(
-            text, True, WHITE
+            text,
+            True,
+            WHITE
         )
 
         self.screen.blit(
@@ -364,9 +489,9 @@ class Encyclopedia:
             label.get_rect(center=rect.center)
         )
 
-    # ==============================
+    # =================================
     # BACKGROUND
-    # ==============================
+    # =================================
 
     def draw_background(self):
 
@@ -399,17 +524,9 @@ class Encyclopedia:
             2
         )
 
-        pygame.draw.line(
-            self.screen,
-            BROWN,
-            (35, self.height - 48),
-            (self.width - 35, self.height - 48),
-            2
-        )
-
-    # ==============================
+    # =================================
     # HEADER
-    # ==============================
+    # =================================
 
     def draw_header(self):
 
@@ -417,14 +534,14 @@ class Encyclopedia:
             "WILDLIFE ENCYCLOPEDIA",
             self.title_font,
             DARK_GREEN,
-            22
+            19
         )
 
         self.draw_centered(
             "YOUR SAFARI FIELD JOURNAL",
             self.subtitle_font,
             BROWN,
-            67
+            62
         )
 
         count = len(self.discovered)
@@ -436,48 +553,55 @@ class Encyclopedia:
             DARK_GREEN
         )
 
-        self.screen.blit(progress, (35, 78))
+        self.screen.blit(
+            progress,
+            (30, 78)
+        )
 
-    # ==============================
-    # ANIMAL COLLECTION
-    # ==============================
+    # =================================
+    # CARD POSITION
+    # =================================
+
+    def get_card_rect(self, index):
+
+        col = index % self.columns
+        row = index // self.columns
+
+        x = self.card_start_x + col * (
+            self.card_width + self.card_gap
+        )
+
+        y = 135 + row * (
+            self.card_height + 12
+        ) - self.scroll
+
+        return pygame.Rect(
+            x,
+            y,
+            self.card_width,
+            self.card_height
+        )
+
+    # =================================
+    # COLLECTION
+    # =================================
 
     def draw_collection(self):
 
         mouse_pos = pygame.mouse.get_pos()
 
-        columns = 4
-        start_x = 42
-        start_y = 145
+        for index, animal in enumerate(ANIMAL_INFO):
 
-        names = list(ANIMAL_INFO.keys())
-
-        for index, animal in enumerate(names):
-
-            col = index % columns
-            row = index // columns
-
-            x = start_x + col * (
-                self.card_width + self.card_gap
-            )
-
-            y = start_y + row * (
-                self.card_height + 14
-            ) - self.scroll
-
-            rect = pygame.Rect(
-                x, y,
-                self.card_width,
-                self.card_height
-            )
+            rect = self.get_card_rect(index)
 
             if (
-                y + self.card_height < 110
-                or y > self.height - 60
+                rect.bottom < 115
+                or rect.top > self.height - 65
             ):
                 continue
 
             discovered = animal in self.discovered
+
             hovered = rect.collidepoint(mouse_pos)
 
             card_color = (
@@ -513,12 +637,13 @@ class Encyclopedia:
                     88
                 )
 
-                self.draw_image(animal, image_rect)
-
-                animal_name = ANIMAL_INFO[animal][0]
+                self.draw_image(
+                    animal,
+                    image_rect
+                )
 
                 self.draw_centered_card(
-                    animal_name,
+                    ANIMAL_INFO[animal][0],
                     self.name_font,
                     DARK_GREEN,
                     rect.centerx,
@@ -543,7 +668,9 @@ class Encyclopedia:
                 )
 
                 question = self.name_font.render(
-                    "?", True, LOCKED
+                    "?",
+                    True,
+                    LOCKED
                 )
 
                 self.screen.blit(
@@ -559,13 +686,50 @@ class Encyclopedia:
                     rect.y + 116
                 )
 
-    # ==============================
+    # =================================
+    # DESCRIPTION WRAPPING
+    # =================================
+
+    def wrap_text(self, text, font, max_width):
+
+        words = text.split()
+
+        lines = []
+        current = ""
+
+        for word in words:
+
+            test = (
+                current + " " + word
+                if current else word
+            )
+
+            if font.size(test)[0] <= max_width:
+                current = test
+
+            else:
+
+                if current:
+                    lines.append(current)
+
+                current = word
+
+        if current:
+            lines.append(current)
+
+        return lines
+
+    # =================================
     # ANIMAL DETAILS
-    # ==============================
+    # =================================
 
     def draw_detail(self):
 
         if self.selected not in ANIMAL_INFO:
+            return
+
+        if self.selected not in self.discovered:
+            self.selected = None
             return
 
         name, nickname, description, category, filename = (
@@ -573,10 +737,10 @@ class Encyclopedia:
         )
 
         panel = pygame.Rect(
-            100,
-            125,
-            self.width - 200,
-            self.height - 210
+            45,
+            115,
+            self.width - 90,
+            self.height - 185
         )
 
         pygame.draw.rect(
@@ -598,71 +762,87 @@ class Encyclopedia:
             name.upper(),
             self.title_font,
             DARK_GREEN,
-            145
+            132
         )
 
         self.draw_centered(
             nickname,
             self.name_font,
             BROWN,
-            190
+            176
         )
 
         image_rect = pygame.Rect(
-            self.width // 2 - 150,
-            230,
-            300,
-            175
+            self.width // 2 - 135,
+            215,
+            270,
+            155
         )
 
-        self.draw_image(self.selected, image_rect)
+        self.draw_image(
+            self.selected,
+            image_rect
+        )
 
         self.draw_centered(
             "ANIMAL DISCOVERED",
             self.button_font,
             FOREST,
-            420
+            385
         )
 
         self.draw_centered(
             "CATEGORY: " + category.upper(),
             self.text_font,
             BROWN,
-            455
+            415
         )
 
-        words = description.split()
+        lines = self.wrap_text(
+            description,
+            self.text_font,
+            panel.width - 90
+        )
 
-        lines = []
-        current = ""
+        max_lines = max(
+            1,
+            (self.height - 500) // 24
+        )
 
-        for word in words:
-
-            test = current + word + " "
-
-            if self.text_font.size(test)[0] > panel.width - 100:
-
-                lines.append(current)
-                current = word + " "
-
-            else:
-                current = test
-
-        if current:
-            lines.append(current)
-
-        for i, line in enumerate(lines):
+        for i, line in enumerate(lines[:max_lines]):
 
             self.draw_centered(
                 line,
                 self.text_font,
                 DARK_GREEN,
-                500 + i * 25
+                455 + i * 24
             )
 
-    # ==============================
+    # =================================
+    # BUTTON RECTANGLES
+    # =================================
+
+    def get_back_rect(self):
+
+        return pygame.Rect(
+            self.width // 2 - 85,
+            self.height - 62,
+            170,
+            42
+        )
+
+    def get_close_rect(self):
+
+        return pygame.Rect(
+            self.width - 180,
+            self.height - 62,
+            145,
+            42
+        )
+
+    # =================================
     # EVENTS
-    # ==============================
+    # =================================
 
     def handle_event(self, event):
 
@@ -675,22 +855,32 @@ class Encyclopedia:
 
                 if self.selected:
                     self.selected = None
+
                 else:
                     self.close()
 
             elif event.key == pygame.K_UP:
 
-                self.scroll = max(0, self.scroll - 35)
+                self.scroll = max(
+                    0,
+                    self.scroll - 35
+                )
 
             elif event.key == pygame.K_DOWN:
 
-                self.scroll += 35
+                self.scroll = min(
+                    self.get_max_scroll(),
+                    self.scroll + 35
+                )
 
         if event.type == pygame.MOUSEWHEEL:
 
             self.scroll = max(
                 0,
-                self.scroll - event.y * 35
+                min(
+                    self.get_max_scroll(),
+                    self.scroll - event.y * 35
+                )
             )
 
         if (
@@ -698,31 +888,17 @@ class Encyclopedia:
             and event.button == 1
         ):
 
-            if self.selected:
+            self.click_buttons(event)
+
+            if not self.active or self.selected:
                 return
 
-            columns = 4
-            start_x = 42
-            start_y = 145
+            if self.get_close_rect().collidepoint(event.pos):
+                return
 
             for index, animal in enumerate(ANIMAL_INFO):
 
-                col = index % columns
-                row = index // columns
-
-                x = start_x + col * (
-                    self.card_width + self.card_gap
-                )
-
-                y = start_y + row * (
-                    self.card_height + 14
-                ) - self.scroll
-
-                rect = pygame.Rect(
-                    x, y,
-                    self.card_width,
-                    self.card_height
-                )
+                rect = self.get_card_rect(index)
 
                 if rect.collidepoint(event.pos):
 
@@ -731,58 +907,29 @@ class Encyclopedia:
 
                     return
 
-    # ==============================
-    # DRAW
-    # ==============================
+    # =================================
+    # MAX SCROLL
+    # =================================
 
-    def draw(self):
+    def get_max_scroll(self):
 
-        if not self.active:
-            return
+        rows = (
+            len(ANIMAL_INFO) + self.columns - 1
+        ) // self.columns
 
-        self.draw_background()
-        self.draw_header()
+        content_height = (
+            135
+            + rows * (self.card_height + 12)
+        )
 
-        if self.selected:
-            self.draw_detail()
-        else:
-            self.draw_collection()
+        return max(
+            0,
+            content_height - (self.height - 65)
+        )
 
-        mouse_pos = pygame.mouse.get_pos()
-
-        if self.selected:
-
-            back_rect = pygame.Rect(
-                self.width // 2 - 85,
-                self.height - 78,
-                170,
-                42
-            )
-
-            self.draw_button(
-                back_rect,
-                "BACK",
-                mouse_pos
-            )
-
-        else:
-
-            close_rect = pygame.Rect(
-                self.width - 180,
-                self.height - 72,
-                145,
-                42
-            )
-
-            self.draw_button(
-                close_rect,
-                "CLOSE",
-                mouse_pos
-            )
-
-    # ==============================
+    # =================================
     # BUTTON CLICKS
-    # ==============================
+    # =================================
 
     def click_buttons(self, event):
 
@@ -795,24 +942,48 @@ class Encyclopedia:
 
         if self.selected:
 
-            back_rect = pygame.Rect(
-                self.width // 2 - 85,
-                self.height - 78,
-                170,
-                42
-            )
-
-            if back_rect.collidepoint(event.pos):
+            if self.get_back_rect().collidepoint(event.pos):
                 self.selected = None
 
         else:
 
-            close_rect = pygame.Rect(
-                self.width - 180,
-                self.height - 72,
-                145,
-                42
+            if self.get_close_rect().collidepoint(event.pos):
+                self.close()
+
+    # =================================
+    # DRAW
+    # =================================
+
+    def draw(self):
+
+        if not self.active:
+            return
+
+        self.draw_background()
+        self.draw_header()
+
+        if self.selected:
+
+            self.draw_detail()
+
+        else:
+
+            self.draw_collection()
+
+        mouse_pos = pygame.mouse.get_pos()
+
+        if self.selected:
+
+            self.draw_button(
+                self.get_back_rect(),
+                "BACK",
+                mouse_pos
             )
 
-            if close_rect.collidepoint(event.pos):
-                self.close()
+        else:
+
+            self.draw_button(
+                self.get_close_rect(),
+                "CLOSE",
+                mouse_pos
+            )
