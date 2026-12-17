@@ -38,3 +38,10 @@ class SoundManager:
             return
         self.muted = not self.muted
         pygame.mixer.music.set_volume(0 if self.muted else 0.25)
+
+    def toggle(self):
+        if not self.enabled:
+            return False
+        self.muted = not self.muted
+        pygame.mixer.music.set_volume(0 if self.muted else 0.25)
+        return not self.muted
