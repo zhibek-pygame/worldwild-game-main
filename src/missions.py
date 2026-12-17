@@ -29,4 +29,4 @@ class Missions:
         )
 
         screen.blit(text, (25, 25))
-        screen.blit(score, (25, 65))
+        screen.blit(score, (25, 65)) 

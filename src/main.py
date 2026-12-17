@@ -1,8 +1,10 @@
+
 import pygame
 import sys
 import os
 
 from settings import *
+from encyclopedia import Encyclopedia
 from player import Player
 from world import World, LEVELS
 from animals import Animal
@@ -18,6 +20,8 @@ pygame.init()
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 screen = pygame.display.set_mode((WIDTH, HEIGHT))
+encyclopedia = Encyclopedia(screen, WIDTH, HEIGHT)
+
 pygame.display.set_caption(GAME_TITLE)
 clock = pygame.time.Clock()
 
@@ -153,37 +157,76 @@ def draw_button(text, rect, mouse_pos, color=SAVANNA_GREEN):
 
     scaled_w = int(rect.width * current_scale)
     scaled_h = int(rect.height * current_scale)
+
     anim_rect = pygame.Rect(0, 0, scaled_w, scaled_h)
     anim_rect.center = rect.center
 
     shadow_rect = anim_rect.move(0, 6)
-    pygame.draw.rect(screen, (22, 14, 8), shadow_rect, border_radius=16)
+    pygame.draw.rect(
+        screen, (22, 14, 8), shadow_rect, border_radius=16
+    )
 
     base_rect = anim_rect.move(0, 3)
     darker_color = tuple(max(0, c - 45) for c in color)
-    pygame.draw.rect(screen, darker_color, base_rect, border_radius=15)
+
+    pygame.draw.rect(
+        screen, darker_color, base_rect, border_radius=15
+    )
 
     boost = 22 if hover else 0
     main_color = tuple(min(255, c + boost) for c in color)
-    pygame.draw.rect(screen, main_color, anim_rect, border_radius=15)
+
+    pygame.draw.rect(
+        screen, main_color, anim_rect, border_radius=15
+    )
 
     highlight_rect = pygame.Rect(
-        anim_rect.x + 6, anim_rect.y + 3,
-        anim_rect.width - 12, anim_rect.height // 3
+        anim_rect.x + 6,
+        anim_rect.y + 3,
+        anim_rect.width - 12,
+        anim_rect.height // 3
     )
-    highlight_surf = pygame.Surface((highlight_rect.width, highlight_rect.height), pygame.SRCALPHA)
-    pygame.draw.rect(highlight_surf, (255, 245, 210, 32), highlight_surf.get_rect(), border_radius=10)
+
+    highlight_surf = pygame.Surface(
+        (highlight_rect.width, highlight_rect.height),
+        pygame.SRCALPHA
+    )
+
+    pygame.draw.rect(
+        highlight_surf,
+        (255, 245, 210, 32),
+        highlight_surf.get_rect(),
+        border_radius=10
+    )
+
     screen.blit(highlight_surf, highlight_rect.topleft)
 
     border_col = GOLD_BRIGHT if hover else GOLD_BORDER
-    pygame.draw.rect(screen, DARK_WOOD, anim_rect, 2, border_radius=15)
+
+    pygame.draw.rect(
+        screen, DARK_WOOD, anim_rect, 2, border_radius=15
+    )
+
     inner_border = anim_rect.inflate(-4, -4)
-    pygame.draw.rect(screen, border_col, inner_border, 2, border_radius=13)
+
+    pygame.draw.rect(
+        screen, border_col, inner_border, 2, border_radius=13
+    )
 
     text_shadow = font_btn.render(text, True, (28, 18, 10))
     label = font_btn.render(text, True, (255, 248, 230))
-    screen.blit(text_shadow, text_shadow.get_rect(center=(anim_rect.centerx, anim_rect.centery + 2)))
-    screen.blit(label, label.get_rect(center=anim_rect.center))
+
+    screen.blit(
+        text_shadow,
+        text_shadow.get_rect(
+            center=(anim_rect.centerx, anim_rect.centery + 2)
+        )
+    )
+
+    screen.blit(
+        label,
+        label.get_rect(center=anim_rect.center)
+    )
 
 
 def draw_high_score_badge():
@@ -192,30 +235,65 @@ def draw_high_score_badge():
 
     badge_w = max(210, title_lbl.get_width() + 65)
     badge_h = 64
-    badge_rect = pygame.Rect(WIDTH - badge_w - 22, 18, badge_w, badge_h)
 
-    pygame.draw.rect(screen, (20, 12, 6), badge_rect.move(0, 5), border_radius=16)
+    badge_rect = pygame.Rect(
+        WIDTH - badge_w - 22, 18, badge_w, badge_h
+    )
 
-    badge_surf = pygame.Surface((badge_w, badge_h), pygame.SRCALPHA)
-    pygame.draw.rect(badge_surf, (44, 29, 17, 225), badge_surf.get_rect(), border_radius=16)
+    pygame.draw.rect(
+        screen, (20, 12, 6), badge_rect.move(0, 5),
+        border_radius=16
+    )
+
+    badge_surf = pygame.Surface(
+        (badge_w, badge_h), pygame.SRCALPHA
+    )
+
+    pygame.draw.rect(
+        badge_surf,
+        (44, 29, 17, 225),
+        badge_surf.get_rect(),
+        border_radius=16
+    )
+
     screen.blit(badge_surf, badge_rect.topleft)
 
-    pygame.draw.rect(screen, DARK_WOOD, badge_rect, 2, border_radius=16)
-    pygame.draw.rect(screen, GOLD_BORDER, badge_rect.inflate(-4, -4), 2, border_radius=14)
+    pygame.draw.rect(
+        screen, DARK_WOOD, badge_rect, 2, border_radius=16
+    )
+
+    pygame.draw.rect(
+        screen, GOLD_BORDER,
+        badge_rect.inflate(-4, -4), 2, border_radius=14
+    )
 
     cx, cy = badge_rect.x + 30, badge_rect.centery
+
     star_points = [
         (cx, cy - 13), (cx + 4, cy - 4), (cx + 13, cy - 3),
         (cx + 6, cy + 3), (cx + 8, cy + 12), (cx, cy + 7),
         (cx - 8, cy + 12), (cx - 6, cy + 3), (cx - 13, cy - 3),
         (cx - 4, cy - 4)
     ]
+
     pygame.draw.polygon(screen, (255, 200, 65), star_points)
     pygame.draw.polygon(screen, (140, 85, 15), star_points, 1)
 
     text_center_x = badge_rect.x + 52 + (badge_w - 58) // 2
-    screen.blit(title_lbl, title_lbl.get_rect(center=(text_center_x, badge_rect.y + 20)))
-    screen.blit(score_lbl, score_lbl.get_rect(center=(text_center_x, badge_rect.y + 44)))
+
+    screen.blit(
+        title_lbl,
+        title_lbl.get_rect(
+            center=(text_center_x, badge_rect.y + 20)
+        )
+    )
+
+    screen.blit(
+        score_lbl,
+        score_lbl.get_rect(
+            center=(text_center_x, badge_rect.y + 44)
+        )
+    )
 
 
 def draw_dark_background():
@@ -228,20 +306,47 @@ def draw_dark_background():
 
 def draw_main_menu(mouse_pos):
     draw_dark_background()
-
     draw_high_score_badge()
 
-    title_shadow = font_title.render("WILD WORLD", True, (25, 15, 5))
-    title = font_title.render("WILD WORLD", True, YELLOW)
+    title_shadow = font_title.render(
+        "WILD WORLD", True, (25, 15, 5)
+    )
 
-    sub_shadow = font_subtitle.render("SAFARI RESCUE", True, (25, 15, 5))
-    subtitle = font_subtitle.render("SAFARI RESCUE", True, (255, 245, 220))
+    title = font_title.render(
+        "WILD WORLD", True, YELLOW
+    )
 
-    screen.blit(title_shadow, title_shadow.get_rect(center=(WIDTH // 2 + 3, 78)))
-    screen.blit(title, title.get_rect(center=(WIDTH // 2, 75)))
+    sub_shadow = font_subtitle.render(
+        "SAFARI RESCUE", True, (25, 15, 5)
+    )
 
-    screen.blit(sub_shadow, sub_shadow.get_rect(center=(WIDTH // 2 + 2, 117)))
-    screen.blit(subtitle, subtitle.get_rect(center=(WIDTH // 2, 115)))
+    subtitle = font_subtitle.render(
+        "SAFARI RESCUE", True, (255, 245, 220)
+    )
+
+    screen.blit(
+        title_shadow,
+        title_shadow.get_rect(
+            center=(WIDTH // 2 + 3, 78)
+        )
+    )
+
+    screen.blit(
+        title,
+        title.get_rect(center=(WIDTH // 2, 75))
+    )
+
+    screen.blit(
+        sub_shadow,
+        sub_shadow.get_rect(
+            center=(WIDTH // 2 + 2, 117)
+        )
+    )
+
+    screen.blit(
+        subtitle,
+        subtitle.get_rect(center=(WIDTH // 2, 115))
+    )
 
     draw_button("ИГРАТЬ", btn_play, mouse_pos, SAVANNA_GREEN)
     draw_button("ПРАВИЛА", btn_rules, mouse_pos, SAVANNA_OCHRE)
@@ -250,6 +355,7 @@ def draw_main_menu(mouse_pos):
     draw_button("ВЫХОД", btn_quit, mouse_pos, SAVANNA_TERRA)
 
     sound_text = "ЗВУК: ВКЛ" if sounds.enabled else "ЗВУК: ВЫКЛ"
+
     notify_text = (
         "УВЕДОМЛЕНИЯ: ВКЛ"
         if notifications_enabled
@@ -264,13 +370,20 @@ def draw_information(title_text, lines, mouse_pos):
     draw_dark_background()
 
     title = font_title.render(title_text, True, YELLOW)
-    screen.blit(title, title.get_rect(center=(WIDTH // 2, 145)))
+
+    screen.blit(
+        title,
+        title.get_rect(center=(WIDTH // 2, 145))
+    )
 
     for index, line in enumerate(lines):
         text = font_rules.render(line, True, WHITE)
+
         screen.blit(
             text,
-            text.get_rect(center=(WIDTH // 2, 245 + index * 48))
+            text.get_rect(
+                center=(WIDTH // 2, 245 + index * 48)
+            )
         )
 
     draw_button("НАЗАД В МЕНЮ", btn_back, mouse_pos, SAVANNA_OCHRE)
@@ -280,9 +393,14 @@ def draw_settings(mouse_pos):
     draw_dark_background()
 
     title = font_title.render("НАСТРОЙКИ", True, YELLOW)
-    screen.blit(title, title.get_rect(center=(WIDTH // 2, 180)))
+
+    screen.blit(
+        title,
+        title.get_rect(center=(WIDTH // 2, 180))
+    )
 
     sound_text = "ЗВУК: ВКЛ" if sounds.enabled else "ЗВУК: ВЫКЛ"
+
     notify_text = (
         "УВЕДОМЛЕНИЯ: ВКЛ"
         if notifications_enabled
@@ -293,7 +411,9 @@ def draw_settings(mouse_pos):
     draw_button(notify_text, btn_notifications, mouse_pos, SAVANNA_SLATE)
     draw_button("НАЗАД", btn_back, mouse_pos, SAVANNA_OCHRE)
 
+
 all_animals = load_all_animals()
+
 
 def start_level(level_idx, score=0, hp=3):
     world = World(level_idx)
@@ -337,22 +457,49 @@ step_timer = 0
 state = "MENU"
 running = True
 
+
 while running:
     dt = clock.tick(FPS)
     mouse_pos = pygame.mouse.get_pos()
+
+    # =========================
+    # ОБРАБОТКА СОБЫТИЙ
+    # =========================
 
     for event in pygame.event.get():
 
         if event.type == pygame.QUIT:
             running = False
+            continue
 
+        # Энциклопедия
+        if state == "ENCYCLOPEDIA":
+
+            encyclopedia.click_buttons(event)
+            encyclopedia.handle_event(event)
+
+            if not encyclopedia.active:
+                state = "PLAYING"
+
+            continue
+
+        # Клавиатура
         if event.type == pygame.KEYDOWN:
 
+            # Открытие энциклопедии
+            if event.key == pygame.K_i and state == "PLAYING":
+                encyclopedia.open()
+                state = "ENCYCLOPEDIA"
+                continue
+
             if event.key == pygame.K_ESCAPE:
+
                 if state == "PLAYING":
                     state = "PAUSED"
+
                 elif state == "PAUSED":
                     state = "PLAYING"
+
                 elif state in ("RULES", "EXPLANATION", "SETTINGS"):
                     state = "MENU"
 
@@ -361,9 +508,16 @@ while running:
                     play_sound("jump")
 
             if event.key == pygame.K_e and state == "PLAYING":
+
                 for animal in animals:
+
                     if animal.can_discover(player):
+
                         missions.discover(animal)
+
+                        # Добавление животного в энциклопедию
+                        encyclopedia.discover(animal.name)
+
                         play_sound("discover")
                         notify("Животное изучено!")
 
@@ -373,13 +527,16 @@ while running:
 
                         if missions.completed:
                             play_sound("win")
+
                             state = (
                                 "NEXT_LEVEL"
                                 if current_level + 1 < len(LEVELS)
                                 else "VICTORY"
                             )
+
                             break
 
+        # Мышь
         if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
 
             if state in ("MENU", "SETTINGS") and btn_sound.collidepoint(event.pos):
@@ -390,7 +547,11 @@ while running:
 
                 if btn_play.collidepoint(event.pos):
                     current_level = 0
-                    world, player, camera, missions, ui, animals, traps, bonuses, hp = start_level(0, 0, 3)
+
+                    world, player, camera, missions, ui, animals, traps, bonuses, hp = start_level(
+                        0, 0, 3
+                    )
+
                     hurt_cooldown = 0
                     step_timer = 0
                     state = "PLAYING"
@@ -453,11 +614,19 @@ while running:
 
                 if btn_restart.collidepoint(event.pos):
                     current_level = 0
-                    world, player, camera, missions, ui, animals, traps, bonuses, hp = start_level(0, 0, 3)
+
+                    world, player, camera, missions, ui, animals, traps, bonuses, hp = start_level(
+                        0, 0, 3
+                    )
+
                     state = "PLAYING"
 
                 elif btn_game_menu.collidepoint(event.pos):
                     state = "MENU"
+
+    # =========================
+    # ОБНОВЛЕНИЕ ИГРЫ
+    # =========================
 
     if state == "PLAYING":
 
@@ -479,6 +648,7 @@ while running:
         camera.update(player)
 
         for bonus in bonuses:
+
             if not bonus.collected:
                 bonus.update()
 
@@ -502,9 +672,11 @@ while running:
             hurt_cooldown -= 1
 
         for trap in traps:
+
             if player.rect.colliderect(trap) and hurt_cooldown == 0:
                 hp -= 1
                 hurt_cooldown = 60
+
                 play_sound("hurt")
                 notify("ОСТОРОЖНО! ПОТЕРЯНО 1 HP!")
 
@@ -514,6 +686,10 @@ while running:
 
     if notification_timer > 0:
         notification_timer -= dt
+
+    # =========================
+    # ОТРИСОВКА ЭКРАНОВ
+    # =========================
 
     if state == "MENU":
         draw_main_menu(mouse_pos)
@@ -540,6 +716,7 @@ while running:
                 "SPACE — прыжок.",
                 "S — присесть.",
                 "E — изучить животное рядом.",
+                "I — открыть энциклопедию животных.",
                 "ESC — пауза."
             ],
             mouse_pos
@@ -547,6 +724,9 @@ while running:
 
     elif state == "SETTINGS":
         draw_settings(mouse_pos)
+
+    elif state == "ENCYCLOPEDIA":
+        encyclopedia.draw()
 
     elif state in (
         "PLAYING", "PAUSED",
@@ -570,13 +750,25 @@ while running:
                 (tx, ty + 4, 36, 18)
             )
 
-            pygame.draw.circle(screen, (45, 135, 55), (tx + 10, ty + 8), 8)
-            pygame.draw.circle(screen, (45, 135, 55), (tx + 18, ty + 6), 9)
-            pygame.draw.circle(screen, (45, 135, 55), (tx + 26, ty + 8), 8)
+            pygame.draw.circle(
+                screen, (45, 135, 55),
+                (tx + 10, ty + 8), 8
+            )
+
+            pygame.draw.circle(
+                screen, (45, 135, 55),
+                (tx + 18, ty + 6), 9
+            )
+
+            pygame.draw.circle(
+                screen, (45, 135, 55),
+                (tx + 26, ty + 8), 8
+            )
 
             for sx in (tx + 9, tx + 18, tx + 27):
                 pygame.draw.polygon(
-                    screen, (240, 60, 60),
+                    screen,
+                    (240, 60, 60),
                     [
                         (sx - 3, ty + 4),
                         (sx, ty - 4),
@@ -595,12 +787,15 @@ while running:
         if state == "PLAYING":
             ui.draw(screen, missions, hp, high_score)
 
-            lvl_txt = font_small.render(world.level_name, True, YELLOW)
+            lvl_txt = font_small.render(
+                world.level_name, True, YELLOW
+            )
 
             lvl_bg = pygame.Surface(
                 (lvl_txt.get_width() + 24, 36),
                 pygame.SRCALPHA
             )
+
             lvl_bg.fill((0, 0, 0, 150))
 
             screen.blit(
@@ -613,15 +808,23 @@ while running:
                 lvl_txt.get_rect(center=(WIDTH // 2, 30))
             )
 
-            draw_button("ПАУЗА (ESC)", btn_pause, mouse_pos, SAVANNA_WOOD)
+            draw_button(
+                "ПАУЗА (ESC)",
+                btn_pause,
+                mouse_pos,
+                SAVANNA_WOOD
+            )
 
         if notification_timer > 0 and notifications_enabled:
-            message = font_btn.render(notification_text, True, YELLOW)
+            message = font_btn.render(
+                notification_text, True, YELLOW
+            )
 
             message_bg = pygame.Surface(
                 (message.get_width() + 35, 48),
                 pygame.SRCALPHA
             )
+
             message_bg.fill((0, 0, 0, 180))
 
             screen.blit(
@@ -634,35 +837,69 @@ while running:
 
             screen.blit(
                 message,
-                message.get_rect(center=(WIDTH // 2, HEIGHT - 66))
+                message.get_rect(
+                    center=(WIDTH // 2, HEIGHT - 66)
+                )
             )
 
         if state == "PAUSED":
-            shade = pygame.Surface((WIDTH, HEIGHT), pygame.SRCALPHA)
+            shade = pygame.Surface(
+                (WIDTH, HEIGHT), pygame.SRCALPHA
+            )
+
             shade.fill((0, 0, 0, 180))
             screen.blit(shade, (0, 0))
 
             title = font_title.render("ПАУЗА", True, WHITE)
-            screen.blit(title, title.get_rect(center=(WIDTH // 2, 230)))
 
-            draw_button("ПРОДОЛЖИТЬ", btn_resume, mouse_pos, SAVANNA_GREEN)
-            draw_button("ГЛАВНОЕ МЕНЮ", btn_menu, mouse_pos, SAVANNA_TERRA)
+            screen.blit(
+                title,
+                title.get_rect(center=(WIDTH // 2, 230))
+            )
+
+            draw_button(
+                "ПРОДОЛЖИТЬ",
+                btn_resume,
+                mouse_pos,
+                SAVANNA_GREEN
+            )
+
+            draw_button(
+                "ГЛАВНОЕ МЕНЮ",
+                btn_menu,
+                mouse_pos,
+                SAVANNA_TERRA
+            )
 
         elif state == "NEXT_LEVEL":
-            shade = pygame.Surface((WIDTH, HEIGHT), pygame.SRCALPHA)
+            shade = pygame.Surface(
+                (WIDTH, HEIGHT), pygame.SRCALPHA
+            )
+
             shade.fill((0, 0, 0, 180))
             screen.blit(shade, (0, 0))
 
-            title = font_title.render("УРОВЕНЬ ПРОЙДЕН!", True, YELLOW)
-            screen.blit(title, title.get_rect(center=(WIDTH // 2, 250)))
+            title = font_title.render(
+                "УРОВЕНЬ ПРОЙДЕН!", True, YELLOW
+            )
+
+            screen.blit(
+                title,
+                title.get_rect(center=(WIDTH // 2, 250))
+            )
 
             draw_button(
                 "СЛЕДУЮЩИЙ УРОВЕНЬ",
-                btn_next, mouse_pos, SAVANNA_GREEN
+                btn_next,
+                mouse_pos,
+                SAVANNA_GREEN
             )
 
         elif state in ("VICTORY", "GAME_OVER"):
-            shade = pygame.Surface((WIDTH, HEIGHT), pygame.SRCALPHA)
+            shade = pygame.Surface(
+                (WIDTH, HEIGHT), pygame.SRCALPHA
+            )
+
             shade.fill((0, 0, 0, 190))
             screen.blit(shade, (0, 0))
 
@@ -673,20 +910,40 @@ while running:
             )
 
             title = font_title.render(
-                header, True,
+                header,
+                True,
                 YELLOW if state == "VICTORY" else SAVANNA_TERRA
             )
 
             score_info = font_btn.render(
                 f"Счёт: {missions.score} | Рекорд: {high_score}",
-                True, WHITE
+                True,
+                WHITE
             )
 
-            screen.blit(title, title.get_rect(center=(WIDTH // 2, 210)))
-            screen.blit(score_info, score_info.get_rect(center=(WIDTH // 2, 280)))
+            screen.blit(
+                title,
+                title.get_rect(center=(WIDTH // 2, 210))
+            )
 
-            draw_button("ИГРАТЬ СНОВА", btn_restart, mouse_pos, SAVANNA_GREEN)
-            draw_button("ГЛАВНОЕ МЕНЮ", btn_game_menu, mouse_pos, SAVANNA_TERRA)
+            screen.blit(
+                score_info,
+                score_info.get_rect(center=(WIDTH // 2, 280))
+            )
+
+            draw_button(
+                "ИГРАТЬ СНОВА",
+                btn_restart,
+                mouse_pos,
+                SAVANNA_GREEN
+            )
+
+            draw_button(
+                "ГЛАВНОЕ МЕНЮ",
+                btn_game_menu,
+                mouse_pos,
+                SAVANNA_TERRA
+            )
 
     pygame.display.flip()
 
